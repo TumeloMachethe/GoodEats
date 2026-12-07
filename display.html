@@ -100,8 +100,11 @@ var SECONDS=14;                       // time each screen stays up
 var SOLD_URL="https://restaurant-order-a7eaf-default-rtdb.europe-west1.firebasedatabase.app/soldoutPublic.json";
 var PAGES=[                           // which categories share a screen (ids from menu-data.js)
   ["Hot &amp; <span>Savoury</span>",["savoury","chips","burgers"]],
-  ["Bakery &amp; <span>Toasties</span>",["croissants","toasties","schnitzel","magwinya"]],
+  ["Kotas &amp; <span>Wraps</span>",["kotas","wraps"]],
+  ["Bakery &amp; <span>Toasties</span>",["croissants","toasties","magwinya"]],
+  ["Salads &amp; <span>Schnitzel</span>",["salads","schnitzel"]],
   ["Ice Cold <span>Drinks</span>",["drinks"]],
+  ["Coffee &amp; <span>Hot Drinks</span>",["hotdrinks","icedcoffee"]],
   ["Blended &amp; <span>Fresh</span>",["smoothies","milkshakes","coolers"]]
 ];
 var $=function(id){return document.getElementById(id)};
@@ -130,6 +133,7 @@ function cat(c){
   var hd=n?'<div class="hd" style="--n:'+n+'"><span></span>'+L.map(function(l){return "<span>"+esc(l)+"</span>"}).join("")+'</div>':'';
   return '<section class="cat"><h2>'+esc(c.title)+'</h2>'+(c.note?'<p class="note">'+esc(c.note)+'</p>':'')+hd+c.items.map(function(i){return item(i,n,L)}).join("")+'</section>';
 }
+if(!COMBOS.length){var dl=$("cbs").parentNode.querySelector("h2");if(dl)dl.style.display="none"}
 $("cbs").innerHTML=COMBOS.map(function(c){return '<div class="cb"><div><b>'+esc(c.title)+'</b><span>'+esc(c.text||"")+'</span></div><em>'+R(c.price)+'</em></div>'}).join("");
 var stage=$("stage"),dots=$("dots"),pages=[],cur=-1,timer;
 PAGES.forEach(function(p,i){

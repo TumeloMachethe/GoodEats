@@ -24,25 +24,21 @@
      - Keep quotes around words:  name: "Kota"   Numbers have no quotes.
      - Use plain straight quotes " and not curly ones.
      - Write & as normal (&). Write accents normally (Jalapeño).
-   ==================================================================== */
 
-/* --------------------------------------------------------------------
-   THE CATEGORIES AND THEIR PRODUCTS
-   Each category is one block { ... },
-     id     : the page name. "burgers" means the page burgers.html
-     title  : the heading shown on the page and menu card
-     note   : (optional) small line under the heading. Use "" for none.
-     photo  : (optional) picture in the images folder. If it is missing, it hides itself.
-     alt    : short description of the photo (for blind visitors and Google)
-     cardPrice : (optional) the text on the home page card. If you leave it out,
-                 it is worked out for you ("From R20", or "All R45" if all same).
-     items  : the products. For each product:
+   EACH CATEGORY
+     id        : the page name. "burgers" means the page burgers.html
+     title     : the heading shown on the page and menu card
+     note      : (optional) small line under the heading. Use "" for none.
+     photo     : (optional) picture in the images folder. If missing, it hides itself.
+     alt       : short description of the photo
+     cardPrice : (optional) text on the home page card. If left out it is worked out.
+     items     : the products. For each product:
         name  : what the customer sees on the menu
-        price : price in rand (number)
-        cart  : (optional) the name that appears in the cart and the order
-                email. If you leave it out, "name" is used.
-                ⚠ Leave existing "cart" names alone, the Specials below use them.
-   -------------------------------------------------------------------- */
+        price : price in rand (the lowest price if it has sizes)
+        cart  : (optional) the name in the cart and the order email
+        desc  : (optional) what is in it
+        sizes : (optional) a list of choices, each with label, price and cart name
+   ==================================================================== */
 const MENU = [
   {
     id: "chips",
@@ -66,23 +62,85 @@ const MENU = [
     photo: "images/savoury.jpg",
     alt: "Sticky wings and chips",
     items: [
-      { name: "Russian",         price: 15, img: "images/items/savoury-russian.jpg" },
-      { name: "Russian & Chips", price: 25, img: "images/items/savoury-russian-and-chips.jpg" },
-      { name: "Fish & Chips",    price: 50, img: "images/items/savoury-fish-and-chips.jpg" },
-      { name: "Wings & Chips",   price: 50, img: "images/items/wings.jpeg" },
-      { name: "Kota",            price: 50, img: "images/items/Kota.jpeg" },
+      { name: "Russian",                     price: 15, img: "images/items/savoury-russian.jpg" },
+      { name: "Russian & Chips",             price: 30, img: "images/items/savoury-russian-and-chips.jpg" },
+      { name: "Wings & Chips (Spicy)",       price: 55, img: "images/items/wings.jpeg" },
+      { name: "Wings & Chips (Barbecue)",    price: 55, img: "images/items/wings.jpeg" },
+    ],
+  },
+  {
+    id: "kotas",
+    title: "Kotas",
+    note: "",
+    photo: "images/savoury.jpg",
+    alt: "Kota",
+    items: [
+      { name: "Skhokho", price: 30, cart: "Kota: Skhokho", img: "images/items/Kota.jpeg" },
+      { name: "Mshana",  price: 35, cart: "Kota: Mshana",  img: "images/items/Kota.jpeg" },
+      { name: "Nazo",    price: 40, cart: "Kota: Nazo",    img: "images/items/Kota.jpeg" },
+      { name: "Luwin",   price: 45, cart: "Kota: Luwin",   img: "images/items/Kota.jpeg" },
+      { name: "Big G",   price: 50, cart: "Kota: Big G",   img: "images/items/Kota.jpeg" },
+      { name: "Mega G",  price: 65, cart: "Kota: Mega G",  img: "images/items/Kota.jpeg" },
     ],
   },
   {
     id: "burgers",
     title: "Burgers",
-    note: "All burgers R45",
+    note: "Served with mushroom sauce. Burger only R45, with chips R60.",
     photo: "images/burger.jpg",
-    alt: "Burger with pink sauce, bacon and cheese",
+    alt: "Burger with mushroom sauce, bacon and cheese",
     items: [
-      { name: "Special Pink Sauce", price: 45, cart: "Burger: Special Pink Sauce", img: "images/items/burgers-special-pink-sauce.jpg" },
-      { name: "Bacon & Cheese",     price: 45, cart: "Burger: Bacon & Cheese", img: "images/items/burgers-bacon-and-cheese.jpg" },
-      { name: "Jalapeño Burger",    price: 45, cart: "Burger: Jalapeño", img: "images/items/burgers-jalapeno-burger.jpg" },
+      { name: "Bacon & Cheese", price: 45, img: "images/items/burgers-bacon-and-cheese.jpg", sizes: [
+        { label: "Burger only", price: 45, cart: "Burger: Bacon & Cheese" },
+        { label: "With chips",  price: 60, cart: "Burger: Bacon & Cheese + Chips" },
+      ] },
+      { name: "Jalapeño Burger", price: 45, img: "images/items/burgers-jalapeno-burger.jpg", sizes: [
+        { label: "Burger only", price: 45, cart: "Burger: Jalapeño" },
+        { label: "With chips",  price: 60, cart: "Burger: Jalapeño + Chips" },
+      ] },
+    ],
+  },
+  {
+    id: "schnitzel",
+    title: "Schnitzel",
+    note: "Choose mushroom sauce or cheese sauce. Bacon bits optional.",
+    photo: "images/schnitzel.jpg",
+    alt: "Crumbed schnitzel with chips and lemon",
+    items: [
+      { name: "Schnitzel & Chips", price: 55, img: "images/items/schnitzel-schnitzel-and-chips.jpg" },
+    ],
+  },
+  {
+    id: "wraps",
+    title: "Wraps",
+    note: "Wrap only, or add chips.",
+    photo: "images/wraps.jpg",
+    alt: "Wraps",
+    items: [
+      { name: "Chicken Strip Wrap", price: 35, sizes: [
+        { label: "Wrap only",  price: 35, cart: "Wrap: Chicken Strip" },
+        { label: "With chips", price: 50, cart: "Wrap: Chicken Strip + Chips" },
+      ] },
+      { name: "Bacon & Feta Wrap", price: 45, sizes: [
+        { label: "Wrap only",  price: 45, cart: "Wrap: Bacon & Feta" },
+        { label: "With chips", price: 60, cart: "Wrap: Bacon & Feta + Chips" },
+      ] },
+    ],
+  },
+  {
+    id: "salads",
+    title: "Salads",
+    note: "Fresh salads",
+    photo: "images/salads.jpg",
+    alt: "Chicken salad",
+    items: [
+      { name: "Chicken Salad: Regular", price: 45, cart: "Salad: Chicken Regular",
+        desc: "Grilled chicken, lettuce, tomato, cucumber, carrot and olives" },
+      { name: "Chicken Salad: Large",   price: 60, cart: "Salad: Chicken Large",
+        desc: "Extra chicken, lettuce, tomato, cucumber, carrot and olives" },
+      { name: "Chicken Salad: Loaded",  price: 70, cart: "Salad: Chicken Loaded",
+        desc: "Grilled chicken, avocado, feta, olives and fresh vegetables" },
+      { name: "Greek Salad",            price: 45, cart: "Salad: Greek" },
     ],
   },
   {
@@ -92,9 +150,9 @@ const MENU = [
     photo: "images/croissants.jpg",
     alt: "Croissant with ham, cheese and lettuce",
     items: [
-      { name: "Cheese & Ham",      price: 30, cart: "Croissant: Cheese & Ham", img: "images/items/toaslt.jpeg" },
-      { name: "Bacon, Feta & Avo", price: 35, cart: "Croissant: Bacon, Feta & Avo", img: "images/items/croissants-bacon-feta-and-avo.jpg" },
-      { name: "Cheese & Egg",      price: 30, cart: "Croissant: Cheese & Egg", img: "images/items/croissants-cheese-and-egg.jpg" },
+      { name: "Cheese, Ham & Tomato", price: 35, cart: "Croissant: Cheese, Ham & Tomato", img: "images/items/toaslt.jpeg" },
+      { name: "Bacon, Feta & Avo",    price: 40, cart: "Croissant: Bacon, Feta & Avo", img: "images/items/croissants-bacon-feta-and-avo.jpg" },
+      { name: "Cheese & Egg",         price: 30, cart: "Croissant: Cheese & Egg", img: "images/items/croissants-cheese-and-egg.jpg" },
     ],
   },
   {
@@ -104,21 +162,11 @@ const MENU = [
     photo: "images/Toasties.jpg",
     alt: "Stacked cheese toasties",
     items: [
-      { name: "Chicken Mayo",    price: 25, cart: "Toastie: Chicken Mayo", img: "images/items/toasties-chicken-mayo.jpg" },
+      { name: "Chicken Mayo",    price: 30, cart: "Toastie: Chicken Mayo", img: "images/items/toasties-chicken-mayo.jpg" },
       { name: "Cheese & Tomato", price: 25, cart: "Toastie: Cheese & Tomato", img: "images/items/toasties-cheese-and-tomato.jpg" },
       { name: "Cheesy Toastie",  price: 20, cart: "Toastie: Cheesy", img: "images/items/toasties-cheesy-toastie.jpg" },
       { name: "Bacon & Cheese",  price: 30, cart: "Toastie: Bacon & Cheese", img: "images/items/toasties-bacon-and-cheese.jpg" },
       { name: "Vegan Toastie",   price: 30, cart: "Toastie: Vegan", img: "images/items/toasties-vegan-toastie.jpg" },
-    ],
-  },
-  {
-    id: "schnitzel",
-    title: "Schnitzel",
-    note: "",
-    photo: "images/schnitzel.jpg",
-    alt: "Crumbed schnitzel with chips and lemon",
-    items: [
-      { name: "Schnitzel & Chips", price: 45, img: "images/items/schnitzel-schnitzel-and-chips.jpg" },
     ],
   },
   {
@@ -138,26 +186,83 @@ const MENU = [
     photo: "images/drinks.jpg",
     alt: "Cold drinks",
     items: [
-      { name: "Coke", price: 15, img: "images/items/coke.jpg", sizes: [
-        { label: "330ml", price: 15, cart: "Drink: Coke 330ml" },
-        { label: "500ml", price: 20, cart: "Drink: Coke 500ml" },
-        { label: "1 litre", price: 28, cart: "Drink: Coke 1L" },
-        { label: "2 litre", price: 38, cart: "Drink: Coke 2L" },
+      { name: "Coke", price: 10, img: "images/items/coke.jpg", sizes: [
+        { label: "400ml",    price: 10, cart: "Drink: Coke 400ml" },
+        { label: "500ml",    price: 15, cart: "Drink: Coke 500ml" },
+        { label: "1 litre",  price: 20, cart: "Drink: Coke 1L" },
+        { label: "1.5 litre", price: 25, cart: "Drink: Coke 1.5L" },
+        { label: "2.25 litre", price: 30, cart: "Drink: Coke 2.25L" },
       ] },
       { name: "Fanta Orange", price: 15, img: "images/items/fanta.jpg", sizes: [
-        { label: "330ml", price: 15, cart: "Drink: Fanta Orange 330ml" },
-        { label: "500ml", price: 20, cart: "Drink: Fanta Orange 500ml" },
-        { label: "1 litre", price: 28, cart: "Drink: Fanta Orange 1L" },
-        { label: "2 litre", price: 38, cart: "Drink: Fanta Orange 2L" },
+        { label: "440ml", price: 15, cart: "Drink: Fanta Orange 440ml" },
+        { label: "500ml", price: 15, cart: "Drink: Fanta Orange 500ml" },
       ] },
-      { name: "Sprite", price: 15, img: "images/items/sprite.jpg", sizes: [
-        { label: "330ml", price: 15, cart: "Drink: Sprite 330ml" },
-        { label: "500ml", price: 20, cart: "Drink: Sprite 500ml" },
-        { label: "1 litre", price: 28, cart: "Drink: Sprite 1L" },
-        { label: "2 litre", price: 38, cart: "Drink: Sprite 2L" },
+      { name: "Cappy 500ml",   price: 15, cart: "Drink: Cappy 500ml" },
+      { name: "Predator",      price: 16, cart: "Drink: Predator" },
+      { name: "Stoney 500ml",  price: 15, cart: "Drink: Stoney 500ml" },
+      { name: "Monster 500ml", price: 20, cart: "Drink: Monster 500ml" },
+      { name: "Water",         price: 10, cart: "Drink: Water", img: "images/items/water.jpg" },
+    ],
+  },
+  {
+    id: "hotdrinks",
+    title: "Hot Drinks",
+    cardPrice: "From R15",
+    note: "Coffee and more",
+    photo: "images/hotdrinks.jpg",
+    alt: "Coffee",
+    items: [
+      { name: "Espresso", price: 15, sizes: [
+        { label: "Single", price: 15, cart: "Coffee: Espresso Single" },
+        { label: "Double", price: 20, cart: "Coffee: Espresso Double" },
       ] },
-      
-      { name: "Water 500ml", price: 10, cart: "Drink: Water", img: "images/items/water.jpg" },
+      { name: "Americano", price: 22, sizes: [
+        { label: "Small",  price: 22, cart: "Coffee: Americano Small" },
+        { label: "Medium", price: 28, cart: "Coffee: Americano Medium" },
+        { label: "Large",  price: 32, cart: "Coffee: Americano Large" },
+      ] },
+      { name: "Cappuccino", price: 25, sizes: [
+        { label: "Small",  price: 25, cart: "Coffee: Cappuccino Small" },
+        { label: "Medium", price: 32, cart: "Coffee: Cappuccino Medium" },
+        { label: "Large",  price: 40, cart: "Coffee: Cappuccino Large" },
+      ] },
+      { name: "Latte", price: 32, sizes: [
+        { label: "Medium", price: 32, cart: "Coffee: Latte Medium" },
+        { label: "Large",  price: 40, cart: "Coffee: Latte Large" },
+      ] },
+      { name: "Flavoured Latte (Vanilla or Caramel)", price: 35, sizes: [
+        { label: "Medium", price: 35, cart: "Coffee: Flavoured Latte Medium" },
+        { label: "Large",  price: 42, cart: "Coffee: Flavoured Latte Large" },
+      ] },
+      { name: "Dirty Chai", price: 40, sizes: [
+        { label: "Medium", price: 40, cart: "Coffee: Dirty Chai Medium" },
+        { label: "Large",  price: 45, cart: "Coffee: Dirty Chai Large" },
+      ] },
+      { name: "Flat White", price: 30, cart: "Coffee: Flat White" },
+      { name: "Cortado",    price: 30, cart: "Coffee: Cortado" },
+      { name: "Macchiato",  price: 30, cart: "Coffee: Macchiato" },
+    ],
+  },
+  {
+    id: "icedcoffee",
+    title: "Iced Coffee",
+    cardPrice: "From R28",
+    note: "Medium or large",
+    photo: "images/icedcoffee.jpg",
+    alt: "Iced coffee",
+    items: [
+      { name: "Iced Americano", price: 28, sizes: [
+        { label: "Medium", price: 28, cart: "Iced Coffee: Americano Medium" },
+        { label: "Large",  price: 32, cart: "Iced Coffee: Americano Large" },
+      ] },
+      { name: "Iced Latte", price: 32, sizes: [
+        { label: "Medium", price: 32, cart: "Iced Coffee: Latte Medium" },
+        { label: "Large",  price: 40, cart: "Iced Coffee: Latte Large" },
+      ] },
+      { name: "Flavoured Iced Latte (Vanilla or Caramel)", price: 35, sizes: [
+        { label: "Medium", price: 35, cart: "Iced Coffee: Flavoured Latte Medium" },
+        { label: "Large",  price: 42, cart: "Iced Coffee: Flavoured Latte Large" },
+      ] },
     ],
   },
   {
@@ -262,12 +367,11 @@ const MENU = [
 /* --------------------------------------------------------------------
    DRINK UPSELL ("Would you like to add a drink?" after any food is added)
    One box per drink category. id must match a category id in MENU above.
-   The "from" price is the cheapest item in that category (worked out for you,
-   so it always matches the menu). img is the box background (a plain colour
-   shows if the photo is missing). To hide a box, delete its line.
+   To hide a box, delete its line.
    -------------------------------------------------------------------- */
 const UPSELL_BOXES = [
   { id: "drinks",     label: "Cold drinks", img: "images/drinks.jpg" },
+  { id: "hotdrinks",  label: "Coffee",      img: "images/hotdrinks.jpg" },
   { id: "smoothies",  label: "Smoothies",   img: "images/smoothies.jpg" },
   { id: "milkshakes", label: "Milkshakes",  img: "images/milkshakes.jpg" },
   { id: "coolers",    label: "Coolers",     img: "images/coolers.jpg" },
@@ -282,34 +386,39 @@ const EXTRAS = {
   toasties:   [{ name: "Add egg", price: 6 }, { name: "Add cheese", price: 5 }],
   croissants: [{ name: "Add egg", price: 6 }],
   chips:      [{ name: "Add cheese sauce", price: 8 }],
+  schnitzel:  [{ name: "Add bacon bits", price: 0 }],   // CHECK PRICE: 0 = free
 };
 /* "Choose one" required options shown in the pop-up for these categories. */
 const CHOICES = {
-  toasties: { label: "Which bread?", options: ["Brown bread", "White bread"] },
+  toasties:  { label: "Which bread?", options: ["Brown bread", "White bread"] },
+  schnitzel: { label: "Which sauce?", options: ["Mushroom sauce", "Cheese sauce"] },
 };
 
 /* --------------------------------------------------------------------
    COMBOS (the "Combos" section on the home page)
-   PLACEHOLDERS: the combos and prices below are examples. Change them to the
-   real ones. Each line is one card:
+   COMBOS ARE OFF FOR NOW (the list below is empty). The old examples are kept
+   as comments.
+   Change them to the real ones (burger with chips is now R60, schnitzel
+   & chips R55, so check these prices). Each line is one card:
      title : the name on the card (also the name in the cart)
      text  : what is in the combo
-     price : the combo price in rand (no "R", no quotes)
-     img   : the photo shown behind the card (put the file in images/combos/; a missing photo shows a plain colour)
+     price : the combo price in rand
+     img   : the photo shown behind the card
      items : the list shown in the pop-up when someone taps the card
-   To remove a combo, delete its line. To add one, copy a line.
    -------------------------------------------------------------------- */
 const COMBOS = [
-  { title: "Burger Combo",    price: 70, img: "images/combos/burger-combo.jpg",
-    text: "Any burger + chips + a cold drink",
-    items: ["Any burger from the menu", "Small chips", "A cold drink (330ml)"] },
-  { title: "Toastie Combo",   price: 50, img: "images/combos/toastie-combo.jpg",
-    text: "Any toastie + chips + a cold drink",
-    items: ["Any toastie from the menu", "Small chips", "A cold drink (300ml)"] },
-  { title: "Kota Combo",      price: 60, img: "images/kota-combo-popup.png",
-    text: "Kota + a cold drink",
-    items: ["Kota", "A cold drink (330ml)"] },
-  { title: "Schnitzel Combo", price: 55, img: "images/combos/schnitzel-combo.jpg",
-    text: "Schnitzel & chips + a cold drink",
-    items: ["Schnitzel & chips", "A cold drink (330ml)"] },
+  // Combos are switched off for now. To bring them back, remove the // at the
+  // start of the lines below (and check the prices first).
+//  { title: "Burger Combo",    price: 70, img: "images/combos/burger-combo.jpg",
+//    text: "Any burger + chips + a cold drink",
+//    items: ["Any burger from the menu", "Small chips", "A cold drink (330ml)"] },
+//  { title: "Toastie Combo",   price: 50, img: "images/combos/toastie-combo.jpg",
+//    text: "Any toastie + chips + a cold drink",
+//    items: ["Any toastie from the menu", "Small chips", "A cold drink (300ml)"] },
+//  { title: "Kota Combo",      price: 60, img: "images/kota-combo-popup.png",
+//    text: "Kota + a cold drink",
+//    items: ["Kota", "A cold drink (330ml)"] },
+//  { title: "Schnitzel Combo", price: 55, img: "images/combos/schnitzel-combo.jpg",
+//    text: "Schnitzel & chips + a cold drink",
+//    items: ["Schnitzel & chips", "A cold drink (330ml)"] },
 ];
