@@ -64,6 +64,7 @@ const MENU = [
     items: [
       { name: "Russian",                     price: 15, img: "images/items/savoury-russian.jpg" },
       { name: "Russian & Chips",             price: 30, img: "images/items/savoury-russian-and-chips.jpg" },
+      { name: "Foot Long Russian & Chips",   price: 35 },
       { name: "Wings & Chips (Spicy)",       price: 55, img: "images/items/wings.jpeg" },
       { name: "Wings & Chips (Barbecue)",    price: 55, img: "images/items/wings.jpeg" },
     ],
@@ -79,7 +80,7 @@ const MENU = [
       { name: "Mshana",  price: 35, cart: "Kota: Mshana",  img: "images/items/Kota.jpeg" },
       { name: "Nazo",    price: 40, cart: "Kota: Nazo",    img: "images/items/Kota.jpeg" },
       { name: "Luwin",   price: 45, cart: "Kota: Luwin",   img: "images/items/Kota.jpeg" },
-      { name: "Big G",   price: 50, cart: "Kota: Big G",   img: "images/items/Kota.jpeg" },
+      { name: "Big G",   price: 55, cart: "Kota: Big G",   img: "images/items/Kota.jpeg" },
       { name: "Mega G",  price: 65, cart: "Kota: Mega G",  img: "images/items/Kota.jpeg" },
     ],
   },
@@ -386,10 +387,10 @@ const UPSELL_BOXES = [
      price 0 = free option.   Only shown for the categories listed.
    -------------------------------------------------------------------- */
 const EXTRAS = {
-  burgers:    [{ name: "Add cheese", price: 5 }, { name: "Add bacon", price: 10 }, { name: "Add egg", price: 6 }],
-  toasties:   [{ name: "Add egg", price: 6 }, { name: "Add cheese", price: 5 }],
-  croissants: [{ name: "Add egg", price: 6 }],
-  chips:      [{ name: "Add cheese sauce", price: 8 }],
+  burgers:    [{ name: "Sliced cheese", price: 3 }, { name: "Sliced polony", price: 2 }, { name: "Grated cheese", price: 5 }, { name: "Bacon", price: 5 }, { name: "Avo", price: 7 }, { name: "Mushroom", price: 5 }, { name: "Egg", price: 5 }, { name: "Atchar", price: 5 }],
+  toasties:   [{ name: "Sliced cheese", price: 3 }, { name: "Sliced polony", price: 2 }, { name: "Grated cheese", price: 5 }, { name: "Bacon", price: 5 }, { name: "Avo", price: 7 }, { name: "Mushroom", price: 5 }, { name: "Egg", price: 5 }, { name: "Atchar", price: 5 }],
+  croissants: [{ name: "Sliced cheese", price: 3 }, { name: "Sliced polony", price: 2 }, { name: "Grated cheese", price: 5 }, { name: "Bacon", price: 5 }, { name: "Avo", price: 7 }, { name: "Mushroom", price: 5 }, { name: "Egg", price: 5 }, { name: "Atchar", price: 5 }],
+  chips:      [{ name: "Sliced cheese", price: 3 }, { name: "Sliced polony", price: 2 }, { name: "Grated cheese", price: 5 }, { name: "Bacon", price: 5 }, { name: "Avo", price: 7 }, { name: "Mushroom", price: 5 }, { name: "Egg", price: 5 }, { name: "Atchar", price: 5 }],
   schnitzel:  [{ name: "Add bacon bits", price: 0 }],   // CHECK PRICE: 0 = free
 };
 /* "Choose one" required options shown in the pop-up for these categories. */

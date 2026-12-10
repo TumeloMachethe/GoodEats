@@ -63,6 +63,7 @@ h1{font-size:76px;font-weight:600;line-height:1.1;margin-top:4px}
 #vid video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0}
 #vid video.on{opacity:1}
 #ft{position:absolute;left:0;right:0;bottom:0;height:96px;background:#C4540F;color:#FBF0E1;display:flex;align-items:center;justify-content:space-between;padding:0 80px;font-size:28px;font-weight:600}
+#fx{white-space:nowrap;display:block;max-width:1420px}
 #ft b{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:20px;margin-right:10px}
 #dots i{display:inline-block;width:14px;height:14px;border-radius:50%;background:rgba(251,240,225,.4);margin-left:10px}
 #dots i.on{background:#FBF0E1}
@@ -87,15 +88,15 @@ h1{font-size:76px;font-weight:600;line-height:1.1;margin-top:4px}
 "use strict";
 var SECONDS=16;   // time each screen stays up
 var ADDRESS="21 Chapel Street, Central, Gqeberha";
-var NEWPRICE={"Big G":65};   // price changes made here show on the list and on the circle tags
+var NEWPRICE={"Big G":55};   // price changes made here show on the list and on the circle tags
 var DESC={"Skhokho":"Achaar, chips, polony, egg","Mshana":"Achaar, chips, polony, egg, cheese","Nazo":"Achaar, chips, polony, egg, cheese, Vienna","Luwin":"Achaar, chips, polony, egg, cheese, Vienna, Russian","Big G":"Achaar, chips, polony, egg, cheese, Vienna, Russian, bacon","Mega G":"Achaar, chips, polony, egg, cheese, Vienna, Russian, bacon, petty"};
 /* SCREENS. t = title, l = small label, c = categories from menu-data.js,
    p = food circles [cutout name in images/ (no .webp), category, item for the price tag],
    v = videos in videos/ (no .mp4), k = kota style. A NEW category must be added here too. */
 var PAGES=[
- {t:"Burgers &amp; <span>Croissants</span>",l:"Fresh &amp; hot",c:["burgers","croissants"],p:[["burger","burgers","Bacon & Cheese","With chips"],["croissant","croissants"]],v:["burger","croissant"]},
+ {t:"Burgers &amp; <span>Croissants</span>",l:"Fresh &amp; hot",c:["burgers","croissants"],p:[["burger","burgers","Bacon & Cheese","With chips"],["croissant","croissants","Cheese, Ham & Tomato"]],v:["burger","croissant"]},
  {t:"Savoury &amp; <span>Sides</span>",l:"Fresh &amp; hot",c:["chips","savoury","wraps","magwinya","schnitzel"],p:[["chips-sauce","chips","Chips"],["russian-chips","savoury","Russian & Chips"]],v:["wings-chips","magwinya"]},
- {t:"<span>Kotas</span>",l:"Loaded &amp; saucy",c:["kotas"],p:[["kota","kotas","Big G"],["kota-2","kotas","Big G"]],v:[],k:1},
+ {t:"<span>Kotas</span>",l:"Loaded &amp; saucy",c:["kotas"],p:[["kota","kotas","Mega G"],["kota-2","kotas","-"]],v:[],k:1},
  {t:"Toasties &amp; <span>Salads</span>",l:"Made fresh",c:["toasties","salads"],p:[["toastie","toasties"],["salad","salads"]],v:["toastie"]},
  {t:"<span>Coffee</span>",l:"Hot &amp; iced",c:["hotdrinks","icedcoffee"],p:[["coffee","hotdrinks"]],v:["coffee"]},
  {t:"Milkshakes &amp; <span>Smoothies</span>",l:"Ice cold",c:["milkshakes","smoothies"],p:[["milkshake","milkshakes"],["smoothie","smoothies"]],v:["milkshake"]},
@@ -118,9 +119,9 @@ function catHTML(id){
   });
   var n=[];
   if(c.note)n.push(c.note.replace(/\.\s*$/,""));
-  if(EX[id])n.push(EX[id].map(function(e){return e.name+(e.price?" "+R(e.price):"")}).join(" · "));
+  if(EX[id]&&["burgers","croissants","chips"].indexOf(id)<0)n.push(EX[id].map(function(e){return e.name+(e.price?" "+R(e.price):"")}).join(" · "));
   if(id==="kotas")n.push("All kotas served with your choice of sauces");
-  if(n.length)h+='<div class="nt">'+esc(n.join(". "))+'</div>';
+  /* orange note lines removed: extras will get their own section */
   return h+'</div>';
 }
 function fitMenu(P){
@@ -143,7 +144,7 @@ function priceOf(q){
 /* cutout .webp, then .png, then the category photo cropped round, then hide */
 function srcFor(q,s){var c=CAT[q[1]]||{};return s===0?"images/"+q[0]+".webp":s===1?"images/"+q[0]+".png":c.photo||""}
 function picsHTML(P){
-  return P.p.map(function(q){var s=BAD[q[0]]||0,pr=priceOf(q);
+  return P.p.map(function(q){var s=BAD[q[0]]||0,pr=q[2]==="-"?"":priceOf(q);
     return '<div class="pic'+(s===2?' ph':'')+'"'+(s>2?' style="visibility:hidden"':'')+'><div class="arc"></div><div class="dsc"></div><div class="fd"><img alt="" data-n="'+q[0]+'" data-c="'+q[1]+'" src="'+esc(srcFor(q,s))+'"></div>'+(pr?'<div class="tag">'+pr+'</div>':'')+'</div>';
   }).join("");
 }
@@ -192,14 +193,23 @@ function show(i){
   var cols=$("cols");cols.innerHTML=P.c.map(catHTML).join("");fitMenu(P);again(cols,"in");
   var pics=$("pics");pics.className=P.p.length===1?"one":"";pics.innerHTML=picsHTML(P);wire(pics);void pics.offsetWidth;pics.className+=" go";
   for(k=0;k<PAGES.length;k++)d+='<i'+(k===cur?' class="on"':'')+'></i>';$("dots").innerHTML=d;
-  videos(P);
+  videos(P);footFor(P);
   PAGES[(cur+1)%PAGES.length].p.forEach(function(q){var s=BAD[q[0]]||0;if(s<3)(new Image()).src=srcFor(q,s)});
   clearTimeout(tm);tm=setTimeout(function(){show(cur+1)},SECONDS*1000);
 }
 
 /* footer, clock, scaling */
 var wa=typeof WHATSAPP_NUMBER!=="undefined"?WHATSAPP_NUMBER:"",web=typeof WEBSITE!=="undefined"?WEBSITE:"";
-$("ft").innerHTML='<span>'+esc(ADDRESS)+'</span>'+(wa?'<span><b>WhatsApp</b>'+esc(wa)+'</span>':'')+(web?'<span>'+esc(web)+'</span>':'')+'<span id="dots"></span>';
+var FOOT_DEFAULT=(wa?'<b>WhatsApp</b>'+esc(wa):'')+(web?(wa?' &nbsp;·&nbsp; ':'')+esc(web):'');
+$("ft").innerHTML='<span id="fx"></span><span id="dots"></span>';
+var XIDS=["burgers","toasties","croissants","chips"];
+function footFor(P){
+  var fx=$("fx"),ex=null,k;
+  for(k=0;k<P.c.length;k++){if(XIDS.indexOf(P.c[k])>=0&&EX[P.c[k]]){ex=EX[P.c[k]];break}}
+  fx.style.fontSize="";
+  fx.innerHTML=ex?'<b>Extras</b>'+ex.map(function(e){return esc(e.name)+" "+R(e.price)}).join(" &nbsp;·&nbsp; "):FOOT_DEFAULT;
+  var fs=28;while(fx.scrollWidth>1420&&fs>16){fs--;fx.style.fontSize=fs+"px"}
+}
 function pad(n){return(n<10?"0":"")+n}
 function tick(){var t=new Date();$("clk").textContent=pad(t.getHours())+":"+pad(t.getMinutes())}
 var SAFE=0.04;  /* safe margin on each side (4%) so TV overscan never crops the corners */
