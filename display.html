@@ -202,13 +202,23 @@ var wa=typeof WHATSAPP_NUMBER!=="undefined"?WHATSAPP_NUMBER:"",web=typeof WEBSIT
 $("ft").innerHTML='<span>'+esc(ADDRESS)+'</span>'+(wa?'<span><b>WhatsApp</b>'+esc(wa)+'</span>':'')+(web?'<span>'+esc(web)+'</span>':'')+'<span id="dots"></span>';
 function pad(n){return(n<10?"0":"")+n}
 function tick(){var t=new Date();$("clk").textContent=pad(t.getHours())+":"+pad(t.getMinutes())}
-function fit(){var w=window.innerWidth,h=window.innerHeight,s=Math.min(w/1920,h/1080);
+var SAFE=0.04;  /* safe margin on each side (4%) so TV overscan never crops the corners */
+function fit(){
+  var de=document.documentElement,
+      ws=[window.innerWidth,de.clientWidth,document.body.clientWidth].filter(function(n){return n>0}),
+      hs=[window.innerHeight,de.clientHeight,document.body.clientHeight].filter(function(n){return n>0}),
+      w=Math.min.apply(null,ws),h=Math.min.apply(null,hs),
+      s=Math.min(w/1920,h/1080)*(1-SAFE*2);
+  if(!(s>0))return;
   st.style.transform="translate("+(w-1920*s)/2+"px,"+(h-1080*s)/2+"px) scale("+s+")";st.style.webkitTransform=st.style.transform}
-window.addEventListener("resize",fit);fit();tick();setInterval(tick,15000);show(0);
+window.addEventListener("resize",fit);window.addEventListener("orientationchange",fit);window.addEventListener("load",fit);
+document.addEventListener("fullscreenchange",fit);document.addEventListener("webkitfullscreenchange",fit);
+fit();setTimeout(fit,300);setTimeout(fit,1500);setTimeout(fit,4000);setInterval(fit,30000);
+tick();setInterval(tick,15000);show(0);
 
 /* tap (or remote OK) once for full screen; the page never reloads, so this never comes back */
 function start(){var d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement){$("go").style.display="none";return}
-  try{var p=f&&f.call(d);if(p&&p.catch)p.catch(function(){})}catch(e){}$("go").style.display="none"}
+  try{var p=f&&f.call(d);if(p&&p.catch)p.catch(function(){})}catch(e){}$("go").style.display="none";setTimeout(fit,200);setTimeout(fit,1000)}
 $("go").onclick=start;
 /* hidden remote controls: left/right (or Page Up/Down, Channel Up/Down) = previous/next screen; OK/Enter = full screen. Nothing shows on screen. */
 document.addEventListener("keydown",function(e){

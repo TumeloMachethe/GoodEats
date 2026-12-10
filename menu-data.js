@@ -98,6 +98,10 @@ const MENU = [
         { label: "Burger only", price: 45, cart: "Burger: Jalapeño" },
         { label: "With chips",  price: 60, cart: "Burger: Jalapeño + Chips" },
       ] },
+      { name: "Cheese & Mushroom", price: 45, sizes: [
+        { label: "Burger only", price: 45, cart: "Burger: Cheese & Mushroom" },
+        { label: "With chips",  price: 60, cart: "Burger: Cheese & Mushroom + Chips" },
+      ] },
     ],
   },
   {
